@@ -120,6 +120,13 @@ function showRequest() {
 
 /* ---------- The answer ---------- */
 
+// not_saved only happens in the online demo, which holds a fixed set of answers.
+const REFUSALS = {
+  too_few: { title: "Count refused", short: "Refused, too few" },
+  too_close: { title: "Count refused", short: "Refused, too close" },
+  not_saved: { title: "Not in the online demo", short: "Not in demo" },
+};
+
 let latest = 0;
 
 /** After an edit, fade the old answer so it is never read as the answer to the new question. */
@@ -146,9 +153,9 @@ async function ask() {
   remember(answer);
   $("steps-title").hidden = answer.status === "refused";
   if (answer.status === "refused") {
-    $("result").replaceChildren(refusal("Count refused", answer.message));
+    $("result").replaceChildren(refusal(REFUSALS[answer.reason].title, answer.message));
     $("steps").replaceChildren();
-    $("dots-note").textContent = `${number(totalPatients)} patients in the dataset. None are highlighted, because this count is withheld.`;
+    $("dots-note").textContent = `${number(totalPatients)} patients in the dataset. None are highlighted, because no count is shown.`;
     dots.show(0);
     return;
   }
@@ -180,7 +187,7 @@ function remember(answer) {
   if (repeat >= 0) asked.splice(repeat, 1);
   asked.unshift({ text, saved, answer });
   asked.length = Math.min(asked.length, 8);
-  const outcome = ({ status, reason, count }) => status === "ok" ? number(count) : reason === "too_close" ? "Refused, too close" : "Refused, too few";
+  const outcome = ({ status, reason, count }) => status === "ok" ? number(count) : REFUSALS[reason].short;
   $("history").replaceChildren(table([["Question"], ["Result", "number"], [""]], asked.map((item) => [item.text,
     h("span", { class: item.answer.status === "ok" ? "" : "removed" }, outcome(item.answer)),
     h("button", { type: "button", class: "link", "aria-label": `Open again: ${item.text}`,

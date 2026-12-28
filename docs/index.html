@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Clinical Data Platform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%230a6375'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <a class="brand" href="#overview">Clinical Data Platform</a>
+  <nav aria-label="Sections">
+    <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h5l2-7 3 13 2-6h4"/></svg><span>Overview</span></a>
+    <a href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zm5-1.5L20 20"/></svg><span>Cohort query</span></a>
+    <a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Data quality</span></a>
+    <a href="#privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span>Privacy</span></a>
+    <a href="#break"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg><span>Safety tests</span></a>
+    </nav>
+  <p class="aside-note">Synthetic patients only. This system returns counts, never individual records.</p>
+</aside>
+
+<main>
+  <p class="demo-note">Online demo. Answers and test results were saved from a real run, and no patient rows are stored here. <a href="https://github.com/Sohamk1309/clinical-data-platform">Run the project</a> to ask any question.</p>
+  <section id="overview" class="view">
+    <h1>Overview</h1>
+    <div class="finding">
+      <div class="finding-answer"><span class="count" id="finding-count"></span><span id="finding-of"></span></div>
+      <div><h2>Research question</h2><p id="finding-text"></p><a class="button primary" href="#ask">Explore this question</a></div>
+    </div>
+    <h2>From raw files to a safe answer</h2>
+    <ol id="flow" class="flow"></ol>
+    <h2>Checks on the last run</h2>
+    <div id="checks"></div>
+  </section>
+
+  <section id="ask" class="view">
+    <h1>Cohort query</h1>
+    <p class="lead">Build a question by changing the highlighted words. Every filter must be true for a patient to be counted.</p>
+    <div class="ask sheet">
+      <div>
+        <form id="question">
+          <div id="sentence" class="sentence"></div>
+          <div id="add" class="add" role="group" aria-label="Add to the question"></div>
+          <div class="actions">
+            <button type="submit" class="primary">Count patients</button>
+            <button type="button" id="reset">Reset to the research question</button>
+          </div>
+        </form>
+        <div class="examples"><span>Or try</span>
+          <button type="button" class="link" data-example="heart">heart failure and kidney disease</button>
+          <button type="button" class="link" data-example="blood">women with high blood pressure readings</button>
+          <button type="button" class="link" data-example="single">a query that singles someone out</button>
+          <button type="button" class="link" data-example="close">a question too close to the first one</button></div>
+      </div>
+      <div class="answer">
+        <p id="stale-note" class="note" hidden>The question changed. Count again to update this answer.</p>
+        <div id="result" aria-live="polite"></div>
+        <canvas id="dots" role="img" aria-label="One dot per patient"></canvas>
+        <p id="dots-note" class="note"></p>
+      </div>
+    </div>
+    <h2 id="steps-title">How the group narrows</h2>
+    <div id="steps"></div>
+    <h2>Questions this session</h2>
+    <p class="note">New groups are compared with every group already shown. If they differ by 1 to 9 patients, the new count is refused.</p>
+    <div id="history"></div>
+    <details><summary>See the API request</summary><pre id="request"></pre>
+      <p class="note">Send this to <code>POST /api/count</code>.</p></details>
+  </section>
+
+  <section id="data" class="view" hidden>
+    <h1>What happened to every row</h1>
+    <p class="lead" id="data-lead"></p>
+    <div id="files"></div>
+    <h2>Rows removed</h2>
+    <p>Each one is listed by file and row number in <code>rejected_rows.csv</code>, without copying any patient detail.</p>
+    <div id="rejections"></div>
+    <h2>Rows kept, with a fix or a note</h2>
+    <div id="repairs"></div>
+    <h2>Blank fields</h2>
+    <p>Blanks in essential fields remove the row. All others are listed here with what they mean.</p>
+    <div id="blanks"></div>
+  </section>
+
+  <section id="privacy" class="view" hidden>
+    <h1>What researchers can never see</h1>
+    <p class="lead" id="scan"></p>
+    <div class="scroll"><table>
+      <caption>The person below is invented</caption>
+      <thead><tr><th>In the raw file</th><th>In the private dataset</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Asha Example</td><td><code>NAME-3f9a…</code></td><td>Stable made-up ID, impossible to reverse without the secret key</td></tr>
+        <tr><td>12 Sample Road, Amherst</td><td><code>ADDR-81c2…</code></td><td>Same. City, county, ZIP and coordinates are not copied</td></tr>
+        <tr><td>Patient, SSN, licence, passport, visit and payer numbers</td><td><code>PAT-…</code> <code>SSN-…</code> <code>LIC-…</code> <code>PASS-…</code> <code>ENC-…</code> <code>PAY-…</code></td><td>Each kind has its own prefix, so numbers never match across kinds</td></tr>
+        <tr><td>Born 1957-04-07</td><td>Age at each event, such as 53</td><td>Worked out from real dates first. 90 and over is stored as 90</td></tr>
+        <tr><td>Test on 2010-03-14</td><td>2009-11-02</td><td>All of one patient's dates move by the same number of days</td></tr>
+        <tr><td>ECG trace of hundreds of readings</td><td><code>[signal withheld]</code></td><td>Every trace is unique, like a fingerprint</td></tr>
+      </tbody></table></div>
+    <h2>Does the answer survive date shifting?</h2>
+    <p id="shift"></p>
+    <h2>Several harmless queries that reveal one person</h2>
+    <p>Each count can pass the minimum of 10 and still give someone away. If 41 patients match a question, and 40 match the same question with one filter added, the gap describes one person.</p>
+    <p>The system already blocks this in two ways. It remembers every group it has shown and refuses a new one that differs from any of them by 1 to 9 patients. It also hides steps under an answer that sit too close together.</p>
+    <p>That compares groups in pairs. It cannot catch three or more counts that only reveal someone when added and subtracted, and it forgets when the server restarts. Before real use we would add:</p>
+    <ul>
+      <li><strong>Sign-in and a permanent history.</strong> Track questions per researcher, so a restart or a second browser does not reset the check.</li>
+      <li><strong>Noise with a budget.</strong> Add a little random noise to each count and limit how many questions one person can ask, so combinations stop being exact.</li>
+      <li><strong>Human review.</strong> Flag runs of near-identical questions for a data officer to check.</li>
+    </ul>
+  </section>
+
+  <section id="break" class="view" hidden>
+    <h1>Safety tests</h1>
+    <p class="lead">This builds a small set of 12 invented patients, adds bad rows and prying queries, and runs the real pipeline on them. The online demo shows the results of the last run.</p>
+    <button type="button" class="primary" id="run-tests">Show the bad input tests</button>
+    <div id="tests" aria-live="polite"></div>
+  </section>
+</main>
+<script src="demo-data.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

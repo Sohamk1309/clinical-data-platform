@@ -107,3 +107,4 @@ th.number, td.number { text-align: right; white-space: nowrap; }
   .step { grid-template-columns: 1fr auto; } .step .bar-track { grid-row: 2; grid-column: 1 / -1; } .test { grid-template-columns: 1fr; gap: 4px; }
 }
 @media print { aside, .add, .actions, .examples, details { display: none; } body { display: block; background: #fff; } }
+.demo-note { max-width: none; margin: 0 0 24px; padding: 10px 16px; background: var(--main-tint); font-size: 15px; }

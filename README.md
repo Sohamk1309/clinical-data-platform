@@ -5,6 +5,8 @@ Turns four raw patient CSV files into one clean, private dataset that answers co
 **Research question:** how many patients aged 18 or over when they started metformin, with type 2 diabetes, had at least one HbA1c above 5.7% after their first metformin date?
 **Answer on the hackathon data: 66**
 
+**Online demo:** https://sohamk1309.github.io/clinical-data-platform/ (saved counts and test results only, no patient rows)
+
 ## Set up (once)
 
 Needs Python 3.10 or newer.
@@ -33,6 +35,7 @@ This runs the whole pipeline (about 30 seconds), prints the answer and opens the
 | `python run.py --data-dir DIR --output-dir unshifted --no-date-shift` | Keep real dates, to compare the answer |
 | `python run.py --serve --no-overlap-check` | Answer questions even if they are very close to earlier ones (supervised use) |
 | `python scripts/verify_answer.py DIR` | Recompute the answer from raw files without the pipeline |
+| `python scripts/build_demo.py` | Rebuild the online demo in `docs/` from the last results |
 | `python -m pytest` | Run all tests |
 
 ## What you get in `output/`
