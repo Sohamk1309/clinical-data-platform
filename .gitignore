@@ -1,0 +1,14 @@
+# never commit patient data, outputs or the secret key
+.secret_key
+output/
+*.duckdb
+coherent-clinical-data-csv/
+*.zip
+patients.csv
+conditions.csv
+medications.csv
+observations.csv
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

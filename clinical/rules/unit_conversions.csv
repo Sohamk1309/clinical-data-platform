@@ -1,0 +1,16 @@
+code,from_unit,to_unit,factor,offset,min_value,max_value,why
+4548-4,mmol/mol,%,0.09148,2.152,,,Standard IFCC to NGSP formula for HbA1c
+2339-0,mmol/L,mg/dL,18.016,0,,,Glucose molar mass
+2345-7,mmol/L,mg/dL,18.016,0,,,Glucose molar mass
+2093-3,mmol/L,mg/dL,38.67,0,,,Cholesterol molar mass
+18262-6,mmol/L,mg/dL,38.67,0,,,Cholesterol molar mass
+2085-9,mmol/L,mg/dL,38.67,0,,,Cholesterol molar mass
+2571-8,mmol/L,mg/dL,88.57,0,,,Triglyceride molar mass
+38483-4,umol/L,mg/dL,0.01131,0,,,Creatinine molar mass
+2160-0,umol/L,mg/dL,0.01131,0,,,Creatinine molar mass
+29463-7,[lb_av],kg,0.45359237,0,,,Pounds to kilograms
+8302-2,[in_i],cm,2.54,0,,,Inches to centimetres
+8310-5,[degF],Cel,0.5555556,-17.7777778,,,Fahrenheit to Celsius
+10834-0,g/L,g/dL,1,0,,10,Mislabelled: normal globulin is 2 to 3.5 g/dL so values under 10 are already g/dL
+10834-0,g/L,g/dL,0.1,0,10,,Genuine g/L value
+33914-3,mL/min,mL/min/{1.73_m2},1,0,,,This lab code is defined per 1.73 m2 so only the label changes

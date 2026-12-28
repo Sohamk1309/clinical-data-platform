@@ -1,0 +1,5 @@
+code,min_value,max_value,why
+4548-4,2,20,HbA1c in % outside this range is a unit or typing error
+8310-5,25,45,Body temperature in Celsius
+8302-2,20,260,Body height in cm
+29463-7,0.2,650,Body weight in kg
